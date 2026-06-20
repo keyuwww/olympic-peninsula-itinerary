@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olympic Peninsula — Field Itinerary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fog:#E7EBE4;
+    --paper:#F3F5EF;
+    --ink:#16241D;
+    --moss:#2C4A3B;
+    --slate:#5B6A61;
+    --teal:#2E8B92;
+    --amber:#B0823C;
+    --line:rgba(22,36,29,.12);
+    --line-strong:rgba(22,36,29,.22);
+    --disp:'Bricolage Grotesque',system-ui,sans-serif;
+    --body:'Newsreader',Georgia,serif;
+    --mono:'Space Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--fog);color:var(--ink);
+    font-family:var(--body);font-size:18px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+  .mono{font-family:var(--mono);letter-spacing:.02em}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--slate);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:var(--ink);color:var(--fog);
+    padding:84px 0 64px;
+  }
+  .hero .contour{
+    position:absolute;inset:0;width:100%;height:100%;
+    opacity:.5;pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero-eyebrow{color:#8FB7A8}
+  .hero h1{
+    font-family:var(--disp);font-weight:800;
+    font-size:clamp(46px,11vw,118px);line-height:.92;
+    letter-spacing:-.02em;margin:.18em 0 .12em;
+  }
+  .hero h1 .b{display:block}
+  .hero h1 .teal{color:#5FC0BE}
+  .hero .lede{
+    font-family:var(--body);font-size:clamp(18px,2.4vw,23px);
+    color:#CFDAD2;max-width:38ch;margin:0 0 30px;font-style:italic;
+  }
+  .log{
+    display:flex;flex-wrap:wrap;gap:14px 26px;align-items:baseline;
+    border-top:1px solid rgba(255,255,255,.16);padding-top:22px;
+  }
+  .log .item{font-family:var(--mono);font-size:13px;color:#CFDAD2}
+  .log .item b{color:#fff;font-weight:700}
+  .log .item .u{color:#7E9C8F}
+
+  /* ---------- DAY SECTIONS ---------- */
+  main{padding:8px 0 0}
+  .day{padding:64px 0 28px;border-bottom:1px solid var(--line)}
+  .day--sat{--accent:var(--amber)}
+  .day--sun{--accent:var(--teal)}
+  .day-head{
+    display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:end;
+    margin-bottom:40px;
+  }
+  .daymark{
+    font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,58px);
+    line-height:.9;color:var(--accent);letter-spacing:-.01em;
+    border-bottom:3px solid var(--accent);padding-bottom:6px;white-space:nowrap;
+  }
+  .day-meta .title{
+    font-family:var(--disp);font-weight:700;font-size:clamp(20px,3vw,28px);
+    margin:0;line-height:1.05;
+  }
+  .day-meta .sub{
+    font-family:var(--mono);font-size:12.5px;color:var(--slate);
+    margin-top:7px;letter-spacing:.04em;
+  }
+
+  /* ---------- ROUTE / STOPS ---------- */
+  .route{position:relative}
+  .route::before{
+    content:"";position:absolute;left:22px;top:14px;bottom:38px;width:2px;
+    background:linear-gradient(var(--accent),var(--accent));
+    opacity:.45;
+  }
+  .stop,.leg{position:relative;padding-left:62px}
+  .stop{padding-bottom:6px}
+  .node{
+    position:absolute;left:13px;top:3px;width:20px;height:20px;border-radius:50%;
+    background:var(--fog);border:2px solid var(--accent);
+    display:grid;place-items:center;
+  }
+  .node::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .node.flag{border-radius:3px;transform:rotate(45deg)}
+  .node.flag::after{border-radius:1px;transform:rotate(-45deg)}
+
+  .stop .time{
+    font-family:var(--mono);font-weight:700;font-size:13px;
+    color:var(--accent);letter-spacing:.03em;
+  }
+  .stop .name{
+    font-family:var(--disp);font-weight:700;font-size:clamp(21px,3vw,27px);
+    line-height:1.1;margin:2px 0 0;display:inline;
+  }
+  .stop .dur{
+    font-family:var(--mono);font-size:11.5px;color:var(--slate);
+    border:1px solid var(--line-strong);border-radius:999px;
+    padding:2px 9px;margin-left:10px;white-space:nowrap;vertical-align:middle;
+  }
+  .stop .desc{margin:8px 0 0;color:#27362D;max-width:60ch}
+  .stop .desc b{font-weight:500;color:var(--ink);background:rgba(46,139,146,.13);padding:0 3px}
+  .stop a.map{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+    color:var(--moss);text-decoration:none;display:inline-flex;gap:6px;
+    align-items:center;margin-top:11px;border-bottom:1px solid var(--line-strong);
+    padding-bottom:1px;
+  }
+  .stop a.map:hover{color:var(--teal);border-color:var(--teal)}
+  .stop a.map svg{width:12px;height:12px;flex:none}
+
+  .leg{padding-top:14px;padding-bottom:14px;min-height:30px;display:flex;align-items:center}
+  .leg .drive{
+    font-family:var(--mono);font-size:11.5px;color:var(--slate);
+    letter-spacing:.05em;text-transform:uppercase;display:inline-flex;
+    gap:8px;align-items:center;
+  }
+  .leg .drive svg{width:13px;height:13px;opacity:.6}
+
+  .stops-list{list-style:none;margin:0;padding:0}
+  .stops-list>li{margin:0}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- FIELD NOTES ---------- */
+  .notes{padding:64px 0 30px}
+  .notes h2{
+    font-family:var(--disp);font-weight:800;font-size:clamp(28px,5vw,42px);
+    margin:0 0 4px;letter-spacing:-.01em;
+  }
+  .notes .intro{color:var(--slate);margin:0 0 34px;font-style:italic;max-width:48ch}
+  .note-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:2px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .note{
+    background:var(--paper);padding:22px 22px 24px;
+  }
+  .note .k{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--teal);margin:0 0 9px;
+    display:flex;align-items:center;gap:9px;
+  }
+  .note .k::before{content:"";width:18px;height:1.5px;background:var(--teal)}
+  .note p{margin:0;font-size:16px;line-height:1.5;color:#2A382F}
+  .note p .hl{font-weight:500;border-bottom:1.5px solid var(--amber)}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:40px 0 70px;color:var(--slate)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+  footer .mono{font-size:12px}
+  footer .pin{color:var(--moss)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:620px){
+    body{font-size:17px}
+    .hero{padding:60px 0 48px}
+    .day-head{grid-template-columns:1fr;gap:10px;align-items:start}
+    .daymark{font-size:40px}
+    .note-grid{grid-template-columns:1fr}
+    .stop .dur{display:inline-block;margin:8px 0 0}
+    .stop .name{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
+
+  @media print{
+    body{background:#fff}
+    .hero{background:#fff;color:#000;padding:24px 0}
+    .hero .contour,.reveal{display:revert;opacity:1;transform:none}
+    .hero h1 .teal,.daymark,.stop .time{color:#000}
+    .day,.notes{padding:22px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="contour" viewBox="0 0 980 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#3F7A72" stroke-width="1">
+      <path d="M-40 470 C 160 410, 300 460, 470 400 S 820 360, 1040 420"/>
+      <path d="M-40 430 C 180 360, 320 420, 500 350 S 840 310, 1040 370" stroke="#4A8C82"/>
+      <path d="M-40 388 C 200 320, 360 380, 540 300 S 860 260, 1040 320" stroke="#56998D"/>
+      <path d="M-40 344 C 230 280, 400 340, 580 250 S 880 210, 1040 268" stroke="#62A597"/>
+      <path d="M-40 298 C 260 244, 440 300, 620 200 S 900 160, 1040 214" stroke="#6FB0A1"/>
+      <path d="M-40 250 C 300 210, 480 256, 660 156 S 920 116, 1040 162" stroke="#7CBBAB"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow hero-eyebrow">Field Itinerary · Olympic National Park</div>
+    <h1><span class="b">Olympic</span><span class="b teal">Peninsula</span></h1>
+    <p class="lede">Two days, eleven of us, one early ferry — rainforest, glacial lake, wild coast, and an alpine ridge.</p>
+    <div class="log">
+      <span class="item"><b>11</b> <span class="u">travelers</span></span>
+      <span class="item"><b>2</b> <span class="u">days</span></span>
+      <span class="item"><b>1</b> <span class="u">ferry</span></span>
+      <span class="item"><b>4</b> <span class="u">landscapes</span></span>
+      <span class="item"><b>Sat–Sun</b> <span class="u">Seattle ↔ Seattle</span></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== SATURDAY ===================== -->
+  <section class="day day--sat" aria-labelledby="sat">
+    <div class="wrap">
+      <div class="day-head">
+        <div class="daymark" id="sat">SAT</div>
+        <div class="day-meta">
+          <h2 class="title">The Push</h2>
+          <p class="sub">Long day · ferry + ~7 hrs driving · the big one, front-loaded</p>
+        </div>
+      </div>
+
+      <ol class="route stops-list">
+
+        <li class="stop reveal">
+          <span class="node flag"></span>
+          <div class="time">7:55 AM</div>
+          <h3 class="name">Seattle → Bainbridge Ferry</h3>
+          <span class="dur">~35 min crossing</span>
+          <p class="desc">First-come, no reservations — be in line at <b>Colman Dock by ~7:00 AM</b> so all the cars board together. Pay vehicle + driver + passengers from the Seattle side.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Colman+Dock+Seattle+Ferry+Terminal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+        <li class="leg reveal"><span class="drive"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H7v1a1 1 0 0 1-2 0v-1H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11H5Zm2.2 0h9.6l-1-3H8.2l-1 3ZM6.5 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm11 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>Land ~8:30 AM · drive ~2 hrs west to Lake Crescent</span></li>
+
+        <li class="stop reveal">
+          <span class="node"></span>
+          <div class="time">10:45 AM</div>
+          <h3 class="name">Devil's Punchbowl</h3>
+          <span class="dur">~45 min</span>
+          <p class="desc">The Lake Crescent must, kept quick: a flat lakeshore path to a <b>turquoise cove</b> with a little arched bridge — people swim and jump here. Grab-and-go lunch; skip the sit-down lodge to save time.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Devil's+Punchbowl+Lake+Crescent+Olympic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+        <li class="leg reveal"><span class="drive"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H7v1a1 1 0 0 1-2 0v-1H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11H5Zm2.2 0h9.6l-1-3H8.2l-1 3ZM6.5 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm11 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>~1 hr 15 drive · through Forks (gas + snacks)</span></li>
+
+        <li class="stop reveal">
+          <span class="node"></span>
+          <div class="time">12:45 PM</div>
+          <h3 class="name">Rialto Beach</h3>
+          <span class="dur">~75 min</span>
+          <p class="desc">Wild Pacific coast in daylight — giant silver driftwood, sea stacks, crashing surf. A flat beach walk; head toward Hole-in-the-Wall if you like, no need to go all the way.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Rialto+Beach+Olympic+National+Park" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+        <li class="leg reveal"><span class="drive"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H7v1a1 1 0 0 1-2 0v-1H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11H5Zm2.2 0h9.6l-1-3H8.2l-1 3ZM6.5 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm11 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>~1 hr 15 drive · back through Forks, south to the Hoh</span></li>
+
+        <li class="stop reveal">
+          <span class="node"></span>
+          <div class="time">3:15 PM</div>
+          <h3 class="name">Hoh Rain Forest</h3>
+          <span class="dur">~2 hrs</span>
+          <p class="desc">Timed for <b>after the midday line</b> (peak waits ~10–2) — softer light, thinner crowds. Two easy flat loops: Hall of Mosses (0.8 mi) and Spruce Nature Trail (1.2 mi). Watch the wait signs on Upper Hoh Road as you approach.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Hoh+Rain+Forest+Visitor+Center" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+        <li class="leg reveal"><span class="drive"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H7v1a1 1 0 0 1-2 0v-1H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11H5Zm2.2 0h9.6l-1-3H8.2l-1 3ZM6.5 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm11 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>~2 hr 30 drive · straight back east, no backtracking</span></li>
+
+        <li class="stop reveal">
+          <span class="node flag"></span>
+          <div class="time">~8:00 PM</div>
+          <h3 class="name">Sequim — overnight</h3>
+          <span class="dur">225 Wadsworth Dr</span>
+          <p class="desc">Home for the night by ~8 PM. Dinner in town — <b>reserve for 11</b> (Alder Wood Bistro or Salty Girls Seafood) — then rest up for a slow Sunday.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=225+Wadsworth+Dr+Sequim+WA+98382" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== SUNDAY ===================== -->
+  <section class="day day--sun" aria-labelledby="sun">
+    <div class="wrap">
+      <div class="day-head">
+        <div class="daymark" id="sun">SUN</div>
+        <div class="day-meta">
+          <h2 class="title">The Recovery</h2>
+          <p class="sub">Easy · sleep in · big views, little effort · home by ~8 PM</p>
+        </div>
+      </div>
+
+      <ol class="route stops-list">
+
+        <li class="stop reveal">
+          <span class="node flag"></span>
+          <div class="time">~10:00 AM</div>
+          <h3 class="name">Sleep in, depart Sequim</h3>
+          <span class="dur">slow start</span>
+          <p class="desc">No alarm. Breakfast in Sequim — the <b>Oak Table Cafe</b> is the local favorite (the apple pancake is the move) — then point the cars toward home.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Oak+Table+Cafe+Sequim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+        <li class="leg reveal"><span class="drive"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H7v1a1 1 0 0 1-2 0v-1H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11H5Zm2.2 0h9.6l-1-3H8.2l-1 3ZM6.5 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm11 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>~1 hr drive up · through Port Angeles</span></li>
+
+        <li class="stop reveal">
+          <span class="node"></span>
+          <div class="time">11:00 AM</div>
+          <h3 class="name">Hurricane Ridge</h3>
+          <span class="dur">~2 hrs</span>
+          <p class="desc"><b>Open Sundays</b> — the alpine payoff with almost no effort. The flat-ish Cirque Rim &amp; High Ridge meadow loops (~0.5 mi each) give huge mountain-and-glacier views. Go-ish early; the lot can fill. Confirm road status: (360) 565-3131.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Hurricane+Ridge+Visitor+Center" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+        <li class="leg reveal"><span class="drive"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H7v1a1 1 0 0 1-2 0v-1H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11H5Zm2.2 0h9.6l-1-3H8.2l-1 3ZM6.5 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm11 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>~45 min drive down to the waterfront</span></li>
+
+        <li class="stop reveal">
+          <span class="node"></span>
+          <div class="time">1:45 PM</div>
+          <h3 class="name">Port Angeles — lunch</h3>
+          <span class="dur">~75 min</span>
+          <p class="desc">Late lunch on the way down — <b>Downriggers</b> on the waterfront or Kokopelli Grill — and an easy stroll along the pier before the run home.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Downriggers+on+the+Water+Port+Angeles" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+        <li class="leg reveal"><span class="drive"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H7v1a1 1 0 0 1-2 0v-1H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11H5Zm2.2 0h9.6l-1-3H8.2l-1 3ZM6.5 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm11 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>~2 hr drive east · optional Poulsbo stop</span></li>
+
+        <li class="stop reveal">
+          <span class="node flag"></span>
+          <div class="time">~4:30 PM</div>
+          <h3 class="name">Bainbridge Ferry → Seattle</h3>
+          <span class="dur">home ~8 PM</span>
+          <p class="desc">Catch a late-afternoon sailing back. Returning from Bainbridge, only car + driver is charged — walk-on passengers ride free this direction. <b>Home well inside the 10 PM cap.</b></p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Bainbridge+Island+Ferry+Terminal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Maps</a>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== FIELD NOTES ===================== -->
+  <section class="notes" aria-labelledby="notes">
+    <div class="wrap">
+      <div class="eyebrow">Before you go</div>
+      <h2 id="notes">Field notes</h2>
+      <p class="intro">The handful of details that actually make or break a group-of-eleven day on the peninsula.</p>
+
+      <div class="note-grid">
+        <div class="note">
+          <p class="k">The ferry</p>
+          <p>Seattle–Bainbridge is <span class="hl">first-come, no reservations</span>. Get to Colman Dock 50–60 min early so all the cars board the same boat. The boat fills fastest at peak times.</p>
+        </div>
+        <div class="note">
+          <p class="k">Park pass</p>
+          <p><span class="hl">$30 per vehicle</span>, good for all 7 days — covers Lake Crescent, the coast, the Hoh, and Hurricane Ridge. The park is cashless: card only.</p>
+        </div>
+        <div class="note">
+          <p class="k">Beating the Hoh line</p>
+          <p>A ranger station meters cars once the lot fills, which is what creates the <span class="hl">1–2 hour midday waits</span>. Mid-afternoon (our plan) is the sweet spot. Watch the wait-time signs on Upper Hoh Road.</p>
+        </div>
+        <div class="note">
+          <p class="k">Gas up in Forks</p>
+          <p>Fill every tank in <span class="hl">Forks before the Hoh leg</span> — it's the last reliable fuel before the long stretch back east.</p>
+        </div>
+        <div class="note">
+          <p class="k">Hurricane Ridge hours</p>
+          <p>In June the road is <span class="hl">open Friday–Sunday only</span> (weekday closures for utility work), so Sunday works. Confirm before driving up: (360) 565-3131.</p>
+        </div>
+        <div class="note">
+          <p class="k">Dinner for eleven</p>
+          <p><span class="hl">Reserve ahead</span> in Sequim — Alder Wood Bistro (wood-fired) or Salty Girls Seafood (oysters). Eleven walk-ins on a weekend is a tough ask.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono pin">◆ Olympic National Park, Washington</span>
+    <span class="mono">Seattle → Bainbridge → Lake Crescent → coast → Hoh → Sequim → Hurricane Ridge → home</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      els.forEach(function(e){e.classList.add('in')});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+
+</body>
+</html>
